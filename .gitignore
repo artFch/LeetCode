@@ -2,3 +2,7 @@
 /lab1.py
 /test.py
 /vanek.py
+
+# Rust build artifacts
+target/
+Cargo.lock

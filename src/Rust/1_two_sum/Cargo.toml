@@ -1,0 +1,12 @@
+[package]
+name = "two_sum_1"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "two_sum_1"
+path = "src/main.rs"
+
+[lib]
+name = "two_sum_1"
+path = "src/lib.rs"
