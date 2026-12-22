@@ -32,7 +32,7 @@ class Solution:
             else:
                 found_gap = True
 
-            # Дополнительная проверка наличия потомков следующего узла в очереди
+            # Also check whether the next node in the queue has children
             if queue and not (node.left and node.right):
                 next_node = queue[0]
                 if next_node.left or next_node.right:
@@ -41,26 +41,26 @@ class Solution:
         return True
 
 
-# Создается функция isCompleteTree, которая принимает один аргумент root - корень бинарного дерева, представленного объектом TreeNode.
+# isCompleteTree takes root, the root of a binary tree of TreeNode objects.
 
-# Создается очередь queue, которая будет использоваться для обхода всех узлов дерева.
+# A queue is used to traverse all nodes of the tree.
 
-# Создается флаг found_gap, который изначально равен False и будет использоваться для отслеживания наличия пропущенных узлов.
+# found_gap starts as False and tracks whether a missing node has been seen.
 
-# Итерируемся по узлам дерева в цикле while queue, пока очередь не опустеет.
+# Loop while the queue is not empty.
 
-# Извлекаем первый элемент очереди методом pop(0). Это узел node, который будет проверяться на соответствие условиям полноты бинарного дерева.
+# Take the first node with pop(0) and check it against the completeness conditions.
 
-# Если found_gap равен True и у текущего узла есть хотя бы один потомок, то возвращаем False, потому что это не полное бинарное дерево. Это происходит потому, что в полном бинарном дереве пропуск узлов возможен только на последнем уровне, а все узлы на последнем уровне должны быть листьями.
+# If there was already a gap and this node has a child, the tree is not complete.
 
-# Если у узла есть левый потомок, то добавляем его в очередь. Если found_gap равен True и у текущего узла есть левый потомок, но нет правого, то возвращаем False, потому что это не полное бинарное дерево.
+# Enqueue the left child; after a gap, a left child without a right one means the tree is not complete.
 
-# Если у узла есть правый потомок, то добавляем его в очередь. Если found_gap равен True и у текущего узла есть правый потомок, то возвращаем False, потому что это не полное бинарное дерево.
+# Enqueue the right child; a right child after a gap means the tree is not complete.
 
-# Если found_gap равен True и у текущего узла нет потомков (т.е. он является листовым узлом), то продолжаем обход очереди, потому что еще могут быть листовые узлы в очереди.
+# A leaf after a gap is fine; keep traversing, more leaves may follow.
 
-# Если у узла есть оба потомка, то добавляем их в очередь для дальнейшего обхода.
+# If the node has both children, enqueue them.
 
-# Если у узла нет потомков, то обозначаем, что найден первый пропущенный узел, устанавливая found_gap в True.
+# A node without children marks the first gap: set found_gap to True.
 
-# Если очередь пуста и мы не вернули False раньше, то это полное бинарное дерево, поэтому возвращаем True.
+# The queue is empty and no rule was broken, so the tree is complete.

@@ -17,7 +17,7 @@ class Solution:
 # head       |
 # cur        |
 # while
-#     none - 1 - 2 - 3 - 4        0 сurr.next = None, None
+#     none - 1 - 2 - 3 - 4        0 curr.next = None, None
 # prev       |
 # head           |
 # cur        |

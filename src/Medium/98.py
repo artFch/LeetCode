@@ -9,22 +9,22 @@ class Solution:
         INF = sys.maxsize
 
         def is_bst(node, min_value, max_value):
-            # Проверяем, является ли дерево пустым
+            # Is the tree empty?
             if node is None:
                 return True
 
-            # Проверяем, что значение в корне находится в допустимом диапазоне
+            # Is the root value within the allowed range?
             if node.val < min_value or node.val > max_value:
                 return False
 
-            # Рекурсивно проверяем левое поддерево, где все значения должны быть меньше значения в корне
+            # Check the left subtree: all values must be smaller than the root
             if not is_bst(node.left, min_value, node.val - 1):
                 return False
 
-            # Рекурсивно проверяем правое поддерево, где все значения должны быть больше значения в корне
+            # Check the right subtree: all values must be larger than the root
             if not is_bst(node.right, node.val + 1, max_value):
                 return False
 
-            # Если все условия выполнены, то это бинарное дерево поиска
+            # All conditions hold: this is a binary search tree
             return True
         return is_bst(node=root, min_value=-INF, max_value=INF)
